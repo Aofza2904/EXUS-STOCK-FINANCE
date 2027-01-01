@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1220"><meta name="app-version" content="0.11.10"><title>NEXUS STOCK | ระบบจัดการคลังสินค้า</title>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1220"><meta name="app-version" content="0.11.11"><title>NEXUS STOCK | ระบบจัดการคลังสินค้า</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#26364c;--muted:#91a2b8;--text:#edf4ff;--blue:#4d9cff;--green:#3bd6a0;--red:#ff7185;--amber:#ffc66d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#17365a 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}html{scroll-behavior:auto;-webkit-text-size-adjust:100%;touch-action:pan-x pan-y;width:100%;max-width:100%}body{overflow-x:hidden;width:100%;max-width:100%}input,select,textarea{font-size:16px!important;line-height:1.4;touch-action:manipulation}button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation} .modal{overscroll-behavior:contain}.dialog{overscroll-behavior:contain}.wrap{max-width:1200px;margin:auto;padding:22px}.head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#4d9cff,#42d5df);display:grid;place-items:center;color:#071525;font-weight:900;font-size:22px}.brand h1{font-size:17px;letter-spacing:1px;margin:0}.brand p{font-size:11px;color:var(--muted);margin:0}.btn{border:1px solid #3a5270;background:#1b3554;color:#eef6ff;border-radius:10px;padding:10px 14px;font-weight:650}.btn.primary{background:linear-gradient(110deg,#287ee5,#1ca9bd);border:0}.btn.green{background:#123e36;border-color:#246a58;color:#8df0cb}.btn.red{background:#492432;border-color:#744052;color:#ff9eac}.btn.ghost{background:transparent}.btn.small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat,.panel{background:linear-gradient(145deg,#15263d,#101b2d);border:1px solid var(--line);border-radius:15px}.stat{padding:16px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:7px}.greenText{color:var(--green)}.redText{color:var(--red)}.amberText{color:var(--amber)}.panel{padding:17px;margin-bottom:15px}.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:15px}.tabs button{white-space:nowrap}.tabs button.active{background:#24578b;border-color:#397dc0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.toolbar h2,.panel h2{font-size:16px;margin:0}.muted{color:var(--muted)}.search,.field input,.field select{background:#0b1728;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 11px;min-width:0}.search{width:min(300px,100%)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #23344b;font-size:12px}th{color:var(--muted);font-weight:600}td{color:#e2ecfa}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;background:#173d38;color:#76e8bf}.pill.low{background:#49351f;color:#ffd18b}.pill.out{background:#482432;color:#ff9eac}.empty{text-align:center;color:var(--muted);padding:30px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted)}.field.full{grid-column:1/-1}.suggestions{display:grid;gap:7px;margin-top:2px}.suggestion{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #3b5877;border-radius:10px;background:#10243a;color:var(--text)}.suggestion small{display:block;color:var(--muted)}.field input,.field select{width:100%}.modal{display:none;position:fixed;inset:0;background:#020914d9;z-index:5;align-items:center;justify-content:center;padding:14px}.dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:#13243a;border:1px solid #344a66;border-radius:16px;padding:18px}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.dialoghead h2{font-size:17px;margin:0}.note{font-size:12px;color:var(--muted);margin-top:12px}.hidden{display:none!important}.historyType{font-weight:700}.foot{font-size:11px;color:#7f91a9;text-align:center;padding:12px}.section-no{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:22px;padding:0 6px;margin-right:7px;border:1px solid #41658b;border-radius:7px;background:#183653;color:#8fc5ff;font-size:10px;font-weight:800;letter-spacing:.4px;vertical-align:2px;font-variant-numeric:tabular-nums}.stat .section-no{margin-right:5px;min-width:23px;height:19px;font-size:9px}.section-heading{display:flex;align-items:center;gap:2px}.section-heading .section-no{flex:none}
@@ -41,6 +41,51 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function tab(t){['stock','sales','moves'].forEach(x=>{$(x+'Tab').classList.toggle('hidden',x!==t)});document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+const SESSION_KEY=KEY+'-session';
+let restoringSession=false;
+function persistSession(){
+ if(restoringSession)return;
+ try{
+  const form=$('form'),isOpen=$('modal').style.display==='flex';
+  const values={};
+  if(isOpen&&form)Array.from(form.elements).forEach(el=>{if(el.name)values[el.name]=el.value});
+  const active=document.querySelector('[data-tab].active')?.dataset.tab||'stock';
+  localStorage.setItem(SESSION_KEY,JSON.stringify({
+   tab:active,stockSearch:$('search')?.value||'',salesSearch:$('salesSearch')?.value||'',
+   salesDate:$('salesDate')?.value||'',movesSearch:$('movesSearch')?.value||'',
+   movesDate:$('movesDate')?.value||'',stockLowOnly,
+   form:isOpen?{type:form.dataset.type||'product',index:form.dataset.index??'',moveType:values.direction||'in',values}:null,
+   savedAt:Date.now()
+  }));
+ }catch(e){}
+}
+function restoreSession(){
+ let state;try{state=JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch(e){state=null}
+ if(!state)return;
+ restoringSession=true;
+ try{
+  if($('search'))$('search').value=state.stockSearch||'';
+  if($('salesSearch'))$('salesSearch').value=state.salesSearch||'';
+  if($('salesDate'))$('salesDate').value=state.salesDate||'';
+  if($('movesSearch'))$('movesSearch').value=state.movesSearch||'';
+  if($('movesDate'))$('movesDate').value=state.movesDate||'';
+  stockLowOnly=!!state.stockLowOnly;
+  if(['stock','sales','moves'].includes(state.tab))tab(state.tab);
+  if(state.form&&['product','sale','move'].includes(state.form.type)){
+   const idx=state.form.index===''||state.form.index==null?null:Number(state.form.index);
+   if(idx===null||Number.isInteger(idx)&&idx>=0&&(state.form.type!=='product'||idx<db.products.length)){
+    openForm(state.form.type,idx,state.form.moveType||'in');
+    Object.entries(state.form.values||{}).forEach(([name,value])=>{const el=$('form').elements.namedItem(name);if(el)el.value=value});
+   }
+  }
+ }catch(e){}finally{restoringSession=false}
+ persistSession();render();
+}
+document.addEventListener('input',e=>{if(e.target.closest('#form')||['search','salesSearch','salesDate','movesSearch','movesDate'].includes(e.target.id))persistSession()});
+document.addEventListener('change',e=>{if(e.target.closest('#form')||['search','salesSearch','salesDate','movesSearch','movesDate'].includes(e.target.id))persistSession()});
+window.addEventListener('pagehide',persistSession);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persistSession()});
+
 function serialNumber(n){return String(n).padStart(3,'0')}
 function render(){let q=($('search').value||'').toLocaleLowerCase('th-TH'),list=db.products.filter(p=>(p.name+' '+(p.shortName||'')+' '+p.sku+' '+(p.category||'')+' '+shortCode(p.category)).toLocaleLowerCase('th-TH').includes(q)&&(!stockLowOnly||p.qty<=p.min));$('stockFilterLabel').textContent=stockLowOnly?'(กำลังแสดงเฉพาะสินค้าใกล้หมด)':'';$('products').innerHTML=list.map(p=>{let i=db.products.indexOf(p),status=p.qty<=0?'<span class="pill out">สินค้าหมด</span>':p.qty<=p.min?'<span class="pill low">ใกล้หมด</span>':'<span class="pill">ปกติ</span>';return '<tr><td><b>'+serialNumber(list.indexOf(p)+1)+'</b></td><td>'+esc(p.sku)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc((p.shortName||shortCode(p.category))+' / '+(p.category||'อื่นๆ'))+'</td><td>'+esc(p.category||'อื่นๆ')+'</td><td><b>'+p.qty+'</b> '+esc(p.unit)+'</td><td>'+p.min+' '+esc(p.unit)+'</td><td>'+status+'</td><td><div class="actions"><button class="btn small green" onclick="openForm(\'move\','+i+',\'in\')">รับเข้า</button><button class="btn small" onclick="openForm(\'move\','+i+',\'out\')">เบิกออก</button><button class="btn small ghost" onclick="editProduct('+i+')">แก้ไข</button></div></td></tr>'}).join('')||'<tr><td colspan="9" class="empty">ยังไม่มีสินค้า กด “เพิ่มสินค้า” เพื่อเริ่มต้น</td></tr>';
 $('skuCount').textContent=db.products.length;$('unitCount').textContent=db.products.reduce((s,p)=>s+p.qty,0);$('lowCount').textContent=db.products.filter(p=>p.qty<=p.min).length;$('salesTotal').textContent=money(db.sales.reduce((s,x)=>s+x.total,0));
@@ -78,14 +123,14 @@ f.innerHTML=html+'<div class="field full actions"><button class="btn primary" ty
  };
  nameInput.addEventListener('input',showMatches);showMatches();
 }
-$('modal').style.display='flex'}
+$('modal').style.display='flex';persistSession()}
 function useExistingProduct(i){closeForm();openForm('move',i,'in')}
-function editProduct(i){openForm('product',i)}function closeForm(){$('modal').style.display='none'}
+function editProduct(i){openForm('product',i)}function closeForm(){$('modal').style.display='none';localStorage.removeItem(SESSION_KEY)}
 $('form').addEventListener('submit',e=>{e.preventDefault();let f=e.currentTarget,d=Object.fromEntries(new FormData(f)),type=f.dataset.type,index=f.dataset.index===''?null:Number(f.dataset.index);
 if(type==='product'){let category=d.category||'อื่นๆ',sku=(d.sku||'').trim(),name=(d.name||'').trim(),unit=(d.unit||'ชิ้น').trim();if(!sku){let prefix=shortCode(category),n=1;do{sku=prefix+'-'+String(n).padStart(3,'0');n++}while(db.products.some((p,i)=>p.sku.toLowerCase()===sku.toLowerCase()&&i!==index))}if(db.products.some((p,i)=>p.sku.toLowerCase()===sku.toLowerCase()&&i!==index)){alert('รหัส SKU นี้มีในระบบแล้ว กรุณาเปลี่ยนรหัส');return}let p={sku,name,shortName:(d.shortName||'').trim(),category,qty:Number(d.qty),unit,min:Number(d.min)};if(!p.name||!p.unit||!Number.isFinite(p.qty)||!Number.isFinite(p.min)||p.qty<0||p.min<0){alert('กรุณากรอกชื่อสินค้า หน่วย และจำนวนให้ถูกต้อง');return}if(index===null)db.products.push(p);else{let delta=p.qty-db.products[index].qty;db.products[index]={...db.products[index],...p};if(delta)db.moves.push({date:date(),name:p.name,type:delta>0?'ปรับเพิ่ม':'ปรับลด',qty:Math.abs(delta),note:'แก้ไขยอดคงเหลือ'})}}
 if(type==='sale'){let p=db.products[Number(d.product)],qty=Number(d.qty),price=Number(d.price);if(!p||qty<1||qty>p.qty||price<0){alert('จำนวนขายไม่ถูกต้อง หรือสินค้าไม่เพียงพอ');return}p.qty-=qty;db.sales.push({date:d.date,name:p.name,sku:p.sku,qty,price,total:qty*price,note:d.note});db.moves.push({date:d.date,name:p.name,type:'ขายออก',qty,note:d.note||'บันทึกการขาย'})}
 if(type==='move'){let p=db.products[Number(d.product)],qty=Number(d.qty),incoming=d.direction==='in';if(!p||qty<1||(!incoming&&qty>p.qty)){alert('จำนวนไม่ถูกต้อง หรือสินค้าในคลังไม่เพียงพอ');return}p.qty+=incoming?qty:-qty;db.moves.push({date:d.date,name:p.name,type:incoming?'รับเข้า':'เบิกออก',qty,note:d.note})}
-closeForm();save()});
+closeForm();localStorage.removeItem(SESSION_KEY);save()});
 function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ข้อมูลสำรองคลังสินค้า-'+date()+'.json';a.click();URL.revokeObjectURL(a.href)}
 function restore(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.products)||!Array.isArray(x.sales)||!Array.isArray(x.moves))throw Error();if(confirm('นำเข้าข้อมูลชุดนี้แทนข้อมูลปัจจุบัน?')){db=x;save();alert('นำเข้าข้อมูลเรียบร้อย')}}catch(err){alert('ไฟล์สำรองไม่ถูกต้อง')}e.target.value=''};r.readAsText(file)}
 
@@ -117,5 +162,5 @@ function printReport(){
 }
 function closeReport(){$('reportModal').style.display='none'}
 
-render();
+render();restoreSession();
 </script></body></html>
