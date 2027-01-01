@@ -110,7 +110,6 @@ app.get('/staff', (_req,res)=>res.sendFile(path.join(__dirname,'public','staff.h
 app.get('/member', (_req,res)=>res.sendFile(path.join(__dirname,'public','member.html')));
 app.get('/', (_req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
 app.use(express.static(path.join(__dirname,'public'),{index:false}));
-app.get('/api/staff/*', requireStaff, (_req,res)=>fail(res,404,'ไม่พบ API'));
 app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:'เกิดข้อผิดพลาดในระบบ'});});
 
 async function bootstrap(){
