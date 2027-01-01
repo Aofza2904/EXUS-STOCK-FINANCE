@@ -36,7 +36,7 @@ f.innerHTML=html+'<div class="field full actions"><button class="btn primary" ty
  const skuInput=f.elements.namedItem('sku'),skuMatches=$('skuMatches'),categoryInput=f.elements.namedItem('category'),shortInput=f.elements.namedItem('shortName'),productNameInput=f.elements.namedItem('name');
  const categoryPresets=['นมข้นหวาน','ชาเขียว','ชาไทย','ชานมเย็น','น้ำตาล','ขวด','สติ๊กเกอร์'];
  const presetBox=document.createElement('div');presetBox.className='field full';presetBox.innerHTML='<label>เลือกหมวดหมู่วัตถุดิบด่วน</label><div class="actions">'+categoryPresets.map(c=>'<button type="button" class="btn small ghost" data-category="'+c+'">'+shortCode(c)+' / '+c+'</button>').join('')+'</div>';skuMatches.parentElement.insertBefore(presetBox,skuMatches);
- presetBox.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{const c=b.dataset.category;categoryInput.value=c;shortInput.value=shortCode(c);productNameInput.value=c;});
+ presetBox.addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;const c=b.getAttribute('data-category');categoryInput.value=c;shortInput.value=shortCode(c);productNameInput.value=c;productNameInput.dispatchEvent(new Event('input',{bubbles:true}));productNameInput.dispatchEvent(new Event('change',{bubbles:true}));categoryInput.dispatchEvent(new Event('change',{bubbles:true}));presetBox.querySelectorAll('[data-category]').forEach(x=>x.classList.toggle('active',x===b));});
  categoryInput.addEventListener('change',()=>{shortInput.value=shortCode(categoryInput.value);});
  const searchSku=()=>{
   const query=skuInput.value.trim().toLocaleLowerCase('th-TH');
